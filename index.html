@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-fmt="p">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Am Still Alive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one dark vertical reader column (max 720px), full-bleed illustrated panels, captions laid over the art, gold used only for light and for the testimony's key words. */
+:root{
+  --ink:#0b0d18; --night:#12172a; --navy:#1d2a4d; --gold:#e9c46a; --cream:#f6ecd2; --paper:#fbf5e6; --teal:#2a5560;
+  --fd:'Barlow Condensed','Arial Narrow',Arial,sans-serif; --fb:'Lora',Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--fb);line-height:1.6;-webkit-text-size-adjust:100%}
+html[data-lang="en"] [lang="id"]{display:none!important}
+html[data-lang="id"] [lang="en"]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,13,24,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(233,196,106,.18)}
+.bar-in{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:var(--fd);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--gold);text-decoration:none;white-space:nowrap}
+.bar-r{display:flex;align-items:center;gap:10px}
+.menu{font-family:var(--fd);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:14px;text-decoration:none;color:var(--cream);opacity:.85;padding:6px 4px}
+.tog{display:inline-flex;border:1px solid rgba(233,196,106,.5);border-radius:999px;overflow:hidden}
+.tog button{font:600 14px var(--fd);letter-spacing:.12em;background:transparent;color:var(--cream);border:0;padding:6px 14px;cursor:pointer;min-width:44px}
+.tog button[aria-pressed="true"]{background:var(--gold);color:#241a08}
+.prog{height:2px;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--gold)}
+
+.reader{max-width:720px;margin:0 auto;background:#000}
+
+/* panels */
+.panel{position:relative;width:100%;aspect-ratio:var(--ar);overflow:hidden;container-type:inline-size;background:#000;margin-top:var(--gap,10px)}
+.panel>svg{display:block;width:100%;height:100%}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.34) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+.svgt{font-family:var(--fd);font-weight:700;letter-spacing:.06em}
+
+/* captions */
+.cap{position:absolute;left:5%;right:5%;margin:0;z-index:2;font-size:clamp(13px,3.2cqw,23px);line-height:1.55}
+.cap.pos-t{top:3.5%}.cap.pos-b{bottom:3.5%}.cap.pos-m{top:50%;transform:translateY(-50%)}.cap.pos-u{top:18%}
+.cap.a-l{right:auto;max-width:66%}.cap.a-r{left:auto;max-width:66%;text-align:right}
+.cap.a-c{text-align:center}
+.cap.n span{display:block;background:rgba(10,12,24,.8);border-left:3px solid var(--gold);padding:.55em .9em;color:var(--cream);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.cap.v span{display:inline-block;position:relative;background:var(--paper);color:#1b1b26;font-style:italic;padding:.7em 1.1em;border-radius:1.4em;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.cap.v span::after{content:"";position:absolute;left:2em;bottom:-.55em;width:1em;height:1em;background:var(--paper);border-radius:0 0 1em 0;transform:skewX(-28deg) rotate(8deg)}
+.cap.vo{text-align:center}
+.cap.vo span{color:#fff3c9;font-style:italic;font-size:1.35em;letter-spacing:.03em;text-shadow:0 0 22px rgba(255,214,120,.95),0 0 4px rgba(120,70,0,.6)}
+.cap.dt{text-align:center}
+.cap.dt span{font-family:var(--fd);font-weight:700;color:var(--gold);letter-spacing:.34em;font-size:1.7em;text-transform:uppercase;padding-left:.34em}
+.cap.big{text-align:center}
+.cap.big span{font-family:var(--fd);font-weight:800;color:#fff;font-size:2.2em;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+.cap.verse{text-align:center;color:#3a2a10}
+.cap.verse span{display:block;font-size:1.55em;line-height:1.45;font-style:italic}
+.cap.verse small{display:block;margin-top:.9em;font-family:var(--fd);font-style:normal;font-weight:700;letter-spacing:.3em;font-size:.8em;text-transform:uppercase;color:#7a5a1c}
+.cap.fin{text-align:center;color:#3a2a10}
+.cap.fin b{display:block;font-family:var(--fd);font-weight:800;letter-spacing:.34em;font-size:1.05em;color:#7a5a1c;padding-left:.34em}
+.cap.fin em{display:block;font-family:var(--fd);font-style:normal;font-weight:800;font-size:3.4em;line-height:1;letter-spacing:.06em;margin:.25em 0 .5em}
+.cap.fin span{display:block;font-size:1.1em}
+.cap.fin i{display:block;margin-top:.9em;font-family:var(--fd);font-style:normal;font-weight:700;letter-spacing:.3em;font-size:.95em;color:#7a5a1c}
+
+/* episode header cards */
+.ep{position:relative;margin-top:10px;padding:clamp(56px,14cqw,96px) 6% clamp(44px,10cqw,72px);background:linear-gradient(180deg,var(--a,#12172a),var(--b,#0b0d18));text-align:left;scroll-margin-top:48px;container-type:inline-size}
+.ep-n{font-family:var(--fd);font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-size:clamp(14px,3.4cqw,19px)}
+.ep h2{font-family:var(--fd);font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.02;margin:.25em 0 .35em;font-size:clamp(40px,12cqw,84px);text-wrap:balance;color:#fff}
+.ep p{margin:0;font-style:italic;color:rgba(246,236,210,.82);font-size:clamp(14px,3.3cqw,19px)}
+.ep::before{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-bottom:1.1em}
+
+/* cover + intro */
+.cover{margin-top:0}
+.notice{margin-top:10px;padding:34px 6%;background:#10131f;font-size:clamp(14px,3.3cqw,18px);color:rgba(246,236,210,.86);container-type:inline-size}
+.notice h3{font-family:var(--fd);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:14px;color:var(--gold);margin:0 0 .6em}
+.notice p{margin:.4em 0;max-width:62ch}
+.eplist{margin-top:10px;padding:40px 6% 46px;background:#0e1120;scroll-margin-top:48px;container-type:inline-size}
+.eplist h3{font-family:var(--fd);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:14px;color:var(--gold);margin:0 0 1em}
+.eplist ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
+.eplist a{display:flex;gap:14px;align-items:baseline;text-decoration:none;padding:11px 4px;border-bottom:1px solid rgba(246,236,210,.1);font-size:clamp(15px,3.6cqw,19px)}
+.eplist a:hover{background:rgba(233,196,106,.07)}
+.eplist b{font-family:var(--fd);font-weight:700;color:var(--gold);letter-spacing:.12em;min-width:2.2em}
+@media(min-width:560px){.eplist ol{grid-template-columns:1fr 1fr;column-gap:28px}}
+
+/* closing */
+.closing{margin-top:10px;padding:clamp(48px,12cqw,84px) 7% 64px;background:linear-gradient(180deg,#f3e2b0,#ecd08a);color:#2f2208;container-type:inline-size}
+.closing p{margin:0 0 1.1em;font-size:clamp(16px,3.7cqw,21px);max-width:60ch}
+.closing .q{font-style:italic}
+.closing .ref{display:block;font-family:var(--fd);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:.78em;color:#7a5a1c;margin-top:.3em;font-style:normal}
+.closing hr{border:0;height:3px;width:56px;background:#9a7424;margin:1.6em 0}
+.closing .sig{font-family:var(--fd);font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(15px,3.4cqw,19px);color:#7a5a1c;margin:0 0 .4em}
+.closing .end{font-weight:500}
+footer{padding:28px 16px 60px;text-align:center;font-family:var(--fd);letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:rgba(246,236,210,.5);background:var(--ink)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* image / card / beat panels */
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(var(--z,1));transform-origin:var(--po,50% 50%)}
+.sh{position:absolute;left:0;right:0;height:50%;pointer-events:none;z-index:1}
+.sh-b{bottom:0;background:linear-gradient(0deg,rgba(5,7,15,.82),rgba(5,7,15,0))}
+.sh-t{top:0;background:linear-gradient(180deg,rgba(5,7,15,.82),rgba(5,7,15,0))}
+.fig{position:absolute;width:auto;z-index:1;transform:translateX(-50%) scaleX(var(--fl,1));filter:drop-shadow(0 10px 16px rgba(0,0,0,.32))}
+.glow{position:absolute;inset:0;z-index:0}
+.panel>svg.sym{height:auto;position:absolute;left:22%;width:56%;top:20%;z-index:1;filter:drop-shadow(0 0 14px rgba(233,196,106,.55))}
+.cap.stat{text-align:center}
+.cap.stat span{display:block;font-family:var(--fd);font-weight:800;color:var(--gold);font-size:7.5em;line-height:1;letter-spacing:.06em;text-shadow:0 0 30px rgba(233,196,106,.5)}
+.cap.stat.sm span{font-size:5.2em}
+.cap.big.gd span{color:var(--gold)}
+.cap.dark span{color:#2b1d07}
+.cap.dk.n span{background:rgba(255,248,226,.86);color:#2a1d08;border-left-color:#9a7424}
+.cap.vo.dark span{color:#4a3208;text-shadow:0 0 18px rgba(255,255,255,.9)}
+.cover .ct{position:absolute;left:6%;right:6%;top:7%;z-index:2;text-align:center}
+.cover .kick{margin:0;font-family:var(--fd);font-weight:700;letter-spacing:.38em;font-size:3.1cqw;color:var(--gold);padding-left:.38em;text-transform:uppercase}
+.cover h1{margin:.2em 0 .15em;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:15cqw;line-height:.95;letter-spacing:.03em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45);text-wrap:balance}
+.cover .sub{margin:0;font-style:italic;font-size:3.6cqw;color:rgba(255,246,222,.92)}
+.cover .by{position:absolute;left:0;right:0;bottom:3%;z-index:2;text-align:center;font-family:var(--fd);font-weight:700;letter-spacing:.3em;font-size:2.8cqw;text-transform:uppercase;color:#3a2a10;margin:0}
+.nojs{padding:40px 6%;text-align:center}
+
+/* portrait / wide format */
+html[data-fmt="p"] .panel{aspect-ratio:var(--arp,var(--ar))}
+html[data-fmt="p"] .art{object-position:var(--ppos,var(--pos,50% 50%))}
+.fmt{display:inline-flex;align-items:center;justify-content:center;width:40px;height:34px;border:1px solid rgba(233,196,106,.5);border-radius:999px;background:transparent;color:var(--gold);cursor:pointer;padding:0}
+.fmt rect{fill:none;stroke:currentColor;stroke-width:1.8}
+html[data-fmt="p"] .fmt .fw,html[data-fmt="w"] .fmt .fp{display:none}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">I Am Still Alive</a>
+    <div class="bar-r">
+      <a class="menu" href="#episodes">Episodes</a>
+      <button type="button" class="fmt" id="fmt" aria-pressed="true" aria-label="Portrait / Wide" title="Portrait / Wide"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect class="fp" x="7.5" y="3" width="9" height="18" rx="2"/><rect class="fw" x="3" y="7.5" width="18" height="9" rx="2"/></svg></button>
+    </div>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+<main class="reader" id="top"></main>
+<footer>ElAuraNest · Soli Deo Gloria</footer>
+<script>
+const c=(cls,en,id,raw)=>{const w=t=>raw?t:`<span>${t}</span>`;return `<p class="cap ${cls}" lang="en">${w(en)}</p>`};
+const P=(ar,cls,inner,st)=>`<section class="panel ${cls}" style="--ar:${ar};${st||''}">${inner}</section>`;
+const sh=k=>`<i class="sh sh-${k}"></i>`;
+const rr=a=>{const q=a.split('/');return q[0]/q[1]};
+const PX={"home_morning":67,"papa_helmet":65,"moto_side2":66,"moto_back":84,"road_wide":68,"moto_side":100,"hand_grip":0,"truck_behind":44,"truck_mirror":24,"crash_mist":10,"skid":100,"road_left":49,"road_after":86,"road_flower":13,"mama_home":55,"pickup":75,"corridor":50,"iv_hand":53,"bed_brace":86,"corridor_wait":99,"desk_papa":27,"forms":99,"deposit_given":47,"mama_phone":26,"transfusion":61,"family_wait":40,"oxy_mask":34,"voice_hand":78,"mist_room":53,"ct_scan":61,"funeral_home":40,"cup_hand":79,"friend_tissue":45,"ward_pain":58,"cross_ward2":64,"cross_hill2":64,"eyes_open":65,"eye_mirror":42,"arm_scar":54,"sit_stand":41,"first_steps":49,"doc_exam":55,"doc_talk":94,"hope_bench":75,"eye_exercise":53,"seasons":73,"window_cane":35,"cal_jan":59,"gate_open":48,"door_class":50,"class_wide":53,"friends_gone":41,"true_friends":30,"exam_day":54,"memory_glow":56,"sunbeam_room":88},PAR={"papa_helmet":"1/1","family_wait":"1/1","funeral_home":"1/1","doc_exam":"1/1","true_friends":"1/1","sinshe":"3/2","graduation":"3/2","triptych":"3/2","date":"3/2"};
+const IM=(ar,f,o={})=>{const arp=PAR[f]||(rr(ar)>.85?'4/5':ar),px=PX[f]!==undefined?PX[f]:50,pan=arp!==ar&&rr(ar)>rr(arp);
+  return P(ar,'pi'+(pan?' pan':''),`<img class="art" src="img/s/${f}.jpg" alt="${o.a||''}" loading="lazy" decoding="async" style="--pos:${o.p||'50% 50%'};--z:${o.z||1};--po:${o.o||o.p||'50% 50%'}">${o.s?sh(o.s):''}${o.x||''}${o.c||''}`,`--arp:${arp};`+(pan?`--ppos:${px}% 50%;--ppx:${px};`:''))};
+const FG=(f,h,x,b,fl)=>`<img class="fig" src="img/${f}.png" alt="" loading="lazy" style="height:${h}%;left:${x}%;bottom:${b||0}%${fl?';--fl:-1':''}">`;
+const CD=(ar,bg,glow,figs,caps)=>P(ar,'card',`<i class="glow" style="background:${glow}"></i>${figs}${caps||''}`,`background:${bg}`);
+const BT=(ar,bg,caps,x)=>P(ar,'beat',(x||'')+caps,`background:${bg}`);
+const eye=dx=>`<svg class="sym" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 50 Q100 -5 190 50 Q100 105 10 50Z" fill="none" stroke="#e9c46a" stroke-width="3"/><circle cx="${100+dx}" cy="50" r="22" fill="none" stroke="#e9c46a" stroke-width="3"/><circle cx="${100+dx}" cy="50" r="8" fill="#e9c46a"/></svg>`;
+const bgDawn='linear-gradient(180deg,#fbe7b8,#f0c071 60%,#b8863f)',
+  bgMorn='linear-gradient(180deg,#f9e2ad,#e9b46a 62%,#a97b45)',
+  bgDusk='linear-gradient(180deg,#2b3560,#8a6b6a 62%,#e0a769)',
+  bgNight='linear-gradient(180deg,#05060d,#141a33)',
+  bgInk='linear-gradient(180deg,#07080f,#10142a)',
+  bgSky='linear-gradient(180deg,#dfe9ee,#f4e7c8)',
+  bgCream='linear-gradient(180deg,#fff4d6,#f1d28a)',
+  bgHome='linear-gradient(180deg,#2a3558,#5b4a58 70%,#8a6a55)';
+const gGold=(x,y,a)=>`radial-gradient(circle at ${x}% ${y}%,rgba(255,240,190,${a||.95}),rgba(255,240,190,0) 62%)`;
+const gDim=`radial-gradient(circle at 50% 45%,rgba(233,196,106,.16),rgba(233,196,106,0) 60%)`;
+const EP=[];
+const ep=(a,b,tEn,tId,sEn,sId,panels)=>EP.push({a,b,tEn,tId,sEn,sId,panels});
+
+ep('#2b2f52','#0b0d18','A Quite Ordinary Morning','','7 August 2007 · Parung Panjang','',[
+ IM('3/2','home_morning',{a:'A simple village house in the morning',s:'b',c:c('n pos-b a-c',`My name is Debby. I was 17 years old then. I was in Grade 12 of vocational high school (SMK), first semester of the 2007–2008 school year.`)}),
+ IM('9/16','walk',{a:'Debby getting ready to leave',s:'b',c:c('n pos-b a-c',`Like any other day, I had to go to my on-the-job training (PKL) in Gading Serpong.`)}),
+ IM('3/2','papa_helmet',{a:'My father hands Debby her helmet in front of the house',s:'b',c:c('n pos-b a-c',`That day, my father took me.`)}),
+ IM('3/2','moto_side2',{a:'Debby riding behind my father',s:'b',c:c('n pos-b a-c',`I sat behind my father. We set off from Parung Panjang toward Gading Serpong.`)}),
+ IM('3/2','moto_back',{a:'The motorbike pulling away',s:'b',c:c('n pos-b a-c',`I never imagined that this morning's ride would change my whole life.`)})
+]);
+
+ep('#1d2a4d','#0b0d18','A Ride with My Father','','','',[
+ IM('3/2','road_wide',{a:'My father and Debby riding along a quiet morning road',s:'b',c:c('n pos-b a-c',`My father rode the motorbike. I sat behind him.`)}),
+ IM('1/1','moto_side',{a:'Debby holding my father\'s jacket',s:'b',c:c('n pos-b a-c',`On the way, I held on to my father's jacket.`)}),
+ IM('1/1','hand_grip',{a:'A gloved hand gripping my father\'s jacket',s:'b',c:c('n pos-b a-c',`At first, it was just an ordinary trip.`)}),
+ IM('3/2','truck_behind',{a:'A large vehicle in the distance',s:'b',c:c('n pos-b a-c',`But there is one thing from that ride I can never forget.`)}),
+ IM('4/5','rain_pray',{a:'Debby on the back of the motorbike, eyes closed, praying',s:'b',c:c('n pos-b a-c',`Before the impact, I closed my eyes and prayed in my heart.`)}),
+]);
+
+ep('#3a2a3a','#07080f','7 August 2007','','','',[
+ IM('3/2','truck_mirror',{a:'A sand truck growing larger in the rear-view mirror',s:'b',c:c('n pos-b a-c',`A sand truck hit our motorbike from behind.`)}),
+ IM('3/2','crash_mist',{a:'The moment of impact, from far away',s:'b',c:c('n pos-b a-c',`The impact was so violent.`)}),
+ IM('3/2','skid',{a:'Marks on the road',s:'b',c:c('n pos-b a-c',`Our motorbike was dragged about 12 meters.`)}),
+ IM('3/2','road_left',{a:'A helmet, a bag and the motorbike left on the dusty road',s:'b'}),
+ IM('4/5','ink_black',{p:'50% 72%',a:'The screen fades to black',c:c('n pos-m a-c',`In an instant, our journey became a tragedy.`)}),
+ IM('12/13','heat_path',{a:'Debby lying on the dusty road, the motorbike and helmet behind her',s:'b',c:c('v pos-t a-c',`“Not now, because I feel sorry for my mother. She is alone.”`)+c('n pos-b a-c',`I remember an intense heat. I felt that someone was inviting me to go away with them. But I refused.`)}),
+ P('3/2','pi',`<img class="art" lang="en" src="img/s/date_en.jpg" alt="7 August 2007" loading="lazy">`)
+]);
+
+ep('#2c3a46','#0b0d18','My Father Did Not Come Back','','','',[
+ IM('3/2','road_after',{a:'The road after the accident',s:'b',c:c('n pos-b a-c',`My father died at the scene.`)}),
+ IM('3/2','road_flower',{a:'A single flower by the road',s:'b',c:c('n pos-b a-c',`My father was 57 years old. The journey we should have finished together ended in a loss I had never imagined.`)}),
+ IM('3/2','mama_home',{a:'My mother at home, not yet knowing',s:'b',c:c('n pos-b a-c',`My mother had no idea yet what was happening.`)}),
+ IM('3/2','pickup',{a:'Debby taken in a pickup truck',s:'b',c:c('n pos-b a-c',`Meanwhile, I was taken to get help.`)}),
+ IM('3/2','corridor',{a:'A hospital corridor',s:'b',c:c('n pos-b a-c',`My mother only learned of it when she was at the hospital.`)})
+]);
+
+ep('#1f3a45','#080b12','Between Life and Death','','','',[
+ IM('2/3','hosp_mask',{a:'Debby in a hospital bed',s:'b',c:c('n pos-b a-c',`I was in critical condition. I vomited and bled from my ears, nose, and mouth.`)}),
+ IM('3/2','iv_hand',{a:'A hand with an IV line',s:'b',c:c('n pos-b a-c',`I was unconscious and in a coma.`)}),
+ IM('3/2','bed_brace',{a:'A neck brace and medical care',s:'b',c:c('n pos-b a-c',`I had injuries to my head and chest, a broken nose, a broken right shoulder, and burns from my right elbow to my left shoulder.`)}),
+ IM('12/13','eye_bandage',{a:'Close-up of Debby\'s eyes',s:'b',c:c('n pos-b a-c',`My left eye was badly injured too. It had shifted position and could not move as it normally does.`)}),
+ IM('3/2','corridor_wait',{a:'A quiet hospital corridor with light under the ICU doors',s:'b',c:c('big gd pos-t a-c',`50 : 50`)+c('n pos-b a-c',`My condition was very grave. I was between life and death. My chance of survival was said to be 50:50.`)}),
+]);
+
+ep('#3a3328','#0b0d18','The Struggle for Blood','','','',[
+ IM('3/2','desk_papa',{a:'At the hospital administration desk',s:'b',c:c('n pos-b a-c',`In the middle of the emergency, the family also faced the problem of hospital costs.`)}),
+ IM('3/2','forms',{a:'Forms and a wallet on a desk',s:'b',c:c('n pos-b a-c',`The deposit requested was about Rp1,000,000, while the money available then was about Rp150,000.`)}),
+ IM('3/2','deposit_given',{a:'The deposit is handed over at the hospital counter',s:'b',c:c('n pos-b a-c',`Then someone gave the one million rupiah that was needed. I saw the hand of YHWH, helping me through another person.`)}),
+ IM('3/2','mama_phone',{a:'My mother and a relative searching for blood donors',s:'b',c:c('n pos-b a-c',`My blood type is O. The blood needed was not available at the time.`)}),
+ IM('4/5','phone_man',{p:'50% 30%',a:'A phone call to arrange help',s:'b',c:c('n pos-b a-c',`The school helped arrange blood donors through PMI (the Indonesian Red Cross).`)}),
+ IM('3/2','transfusion',{a:'A hospital room at night, 7 o\'clock',s:'b',c:c('n pos-b a-c',`Around seven in the evening, I received a blood transfusion.`)}),
+ IM('3/2','family_wait',{a:'My mother and the family waiting at the hospital',s:'b',c:c('n pos-b a-c',`Amid the uncertainty, my family kept facing heavy days.`)})
+]);
+
+ep('#14182e','#05060d','Jesus, Help Me','','The first night, and the next day · ER / ICU','',[
+ IM('1.83/1','oxy_mask',{a:'Debby lying unconscious in a dark, quiet room',s:'b',x:sh('t')+c('dt pos-t a-c',`FIRST NIGHT`),c:c('n pos-b a-c',`While in critical condition, there was one name I kept calling.`)}),
+ IM('12/13','er_mama',{a:'Debby in the ER, my mother watching anxiously from the curtain',s:'t',c:c('vo pos-t a-c',`Jesus… Jesus… Jesus… Help me, Jesus. Please…`)}),
+ IM('3/2','voice_hand',{a:'A hand made of light reaching toward Debby, shown as a symbol',s:'b',c:c('n pos-b a-c',`In the experience I remember from my coma, I heard a voice calling my name.`)}),
+ IM('1/1','mist_room',{z:1.7,o:'50% 50%',a:'Soft light filling the room',c:c('vo pos-b a-c',`Debby… Debby… wake up.`)}),
+ IM('3/2','ct_scan',{a:'Debby on a stretcher entering a CT scanner',s:'b',x:sh('t')+c('dt pos-t a-c',`THE NEXT DAY`),c:c('n pos-b a-c',`I was taken for a CT scan. Bleeding in my abdomen from the impact was found. Surgery was considered necessary.`)}),
+ IM('4/5','surgery_prayer',{a:'Debby praying in the dark ward',s:'b',c:c('vo pos-b a-c',`“YHWH, I don’t want to have surgery. I’m afraid.”`)}),
+ IM('2/3','light_hand',{a:'A glowing hand offering a tablet, shown as a symbol',s:'b',c:c('n pos-b a-c',`I remember an experience: a hand offered me a tablet. I swallowed it.`)}),
+ IM('2/3','blanket_spark',{a:'Golden light, a symbol of healing',s:'b',c:c('n pos-b a-c',`In my memory, after that experience, the bleeding in my abdomen was no longer found.`)}),
+ IM('3/2','funeral_home',{a:'Mourners gathered in a funeral home, white chrysanthemums',s:'b',x:sh('t')+c('dt pos-t a-c',`THOSE SAME THREE DAYS`),c:c('n pos-b a-c',`In those first three days, my mother and our extended family also had to arrange my father's funeral.`)})
+]);
+
+ep('#2a2a40','#0b0d18','Look Upon the Cross of Christ','','Later, in the inpatient ward · 14 days in hospital in all','',[
+ IM('4/5','ink_black',{p:'50% 30%',a:'A dark room with soft light',x:`<i class="glow" style="background:${gGold(50,50,.35)}"></i>`+sh('t')+c('dt pos-t a-c',`LATER · INPATIENT ROOM`),c:c('n pos-b a-c',`There is one more experience I have never forgotten.`)}),
+ IM('3/2','cup_hand',{a:'A hand made of light offering a cup, shown as a symbol',s:'b',c:c('n pos-b a-c',`Thirsty, I prayed: “YHWH, I’m thirsty…” Again I saw the same light, and a hand reaching out with a cup. I drank, and my heart was at peace.`)}),
+ IM('3/2','friend_tissue',{a:'A friend gently wets Debby’s lips with a damp tissue',s:'b',c:c('n pos-b a-c',`My friend S dampened a tissue and gently wiped it across my lips. Another reminder that YHWH can help through people.`)}),
+ IM('3/2','ward_pain',{a:'Debby in pain in the ward, my mother holding her hand',s:'b',c:c('n pos-b a-c',`After I became more conscious in the ward, I felt the pain much more clearly. “It hurts, YHWH. I can’t bear it.”`)}),
+ IM('1/1.4','rays_door',{p:'70% 45%',a:'Light growing brighter through a door',s:'b',c:c('vo pos-b a-c',`Look upon the Cross of Christ.`)}),
+ IM('3/2','cross_ward2',{a:'Debby looking up at a small cross on the ward wall',s:'b',c:c('n pos-b a-c',`I made a decision: “I want to keep fighting. I want to get well.”`)}),
+ IM('3/2','cross_hill2',{a:'Debby looking toward a cross on a hill',s:'b',c:c('n pos-b a-c',`That experience has stayed in my memory to this day.`)}),
+ IM('2/3','win_rays',{a:'Sunlight breaking into a dark room',s:'b',c:c('n pos-b a-c',`I cannot explain everything in words. But I know that experience became an important part of my testimony.`)}),
+ IM('12/13','sleep_brace',{a:'Back in the hospital',s:'b',c:c('n pos-b a-c',`In the midst of uncertainty, I was still given a chance to live.`)})
+]);
+
+ep('#3b4a52','#0b0d18','When I Woke Up','','','',[
+ IM('4/3','eyes_open',{a:'Debby’s eyes slowly opening',s:'b',c:c('n pos-b a-c',`Slowly, my awareness came back fully.`)}),
+ IM('12/13','look_up',{a:'Debby resting with a neck collar, oxygen tube and feeding tube',s:'b',c:c('n pos-b a-c',`I still had to recover from the many injuries I had suffered.`)}),
+ IM('3/2','eye_mirror',{a:'Debby looks at her eye in a hand mirror, my mother watching',s:'b',c:c('n pos-b a-c',`One of the things that worried me most was the condition of my left eye.`)}),
+]);
+
+ep('#4a3d2e','#0b0d18','Days of Recovery','','','',[
+ IM('3/4','room_desk',{a:'A quiet room at home with morning light',s:'b',x:sh('t'),c:c('dt pos-t a-c',`AUG → DEC 2007`)+c('n pos-b a-c',`From August to December 2007, I did not go to school.`)}),
+ IM('1/1','arm_scar',{a:'A gently drawn scar on an arm',s:'b',c:c('n pos-b a-c',`My body needed time to heal.`)}),
+ IM('3/2','sit_stand',{a:'Debby trying to stand with my mother’s help',s:'b',c:c('n pos-b a-c',`Recovery meant learning to live again. I had to learn to sit, to strengthen my body, and to stand.`)}),
+ IM('3/2','first_steps',{a:'Debby taking her first steps with my mother beside her',s:'b',c:c('n pos-b a-c',`Then to step, and finally to walk.`)}),
+ IM('3/2','sinshe',{a:'A sinshe in a traditional herbal clinic with Debby',s:'b',c:c('n pos-b a-c',`I also tried traditional treatment: acupuncture and herbal care from a sinshe.`)}),
+ IM('3/2','doc_exam',{a:'An eye doctor examining Debby',s:'b',c:c('n pos-b a-c',`I was examined by an eye doctor, Dr. O.`)}),
+ IM('3/2','doc_talk',{a:'The doctor calmly explaining',s:'b',c:c('n pos-b a-c',`I was told that surgery or a corneal replacement would not restore the eye's function as it was before.`)}),
+ IM('3/2','hope_bench',{a:'Debby and my mother on a bench, looking toward the light',s:'b',c:c('v pos-b a-l',`Mom, YHWH is a wonderful Healer. Debby doesn't want to give up. I'm willing to wait for His time.`)}),
+ IM('3/2','eye_exercise',{a:'Debby practising moving her eyes',s:'b',c:c('n pos-b a-c',`My left eye, which could not move before, began to show change.`)}),
+ IM('3/2','seasons',{a:'Calendar pages turning through the seasons',s:'b',c:c('n pos-b a-c',`Within about one to three months, my left eye's movement improved a great deal.`)}),
+ IM('12/13','window_sit',{a:'Debby sitting by the window',s:'b',c:c('n pos-b a-c',`I learned that recovery takes patience. Not everything returns to normal in a single day.`)}),
+ IM('1/1','window_cane',{a:'Debby at the window in the afternoon light',s:'b',c:c('n pos-b a-c',`Yet I was still given the chance to take steps forward.`)}),
+]);
+
+ep('#3d4f5c','#0b0d18','Back to School','','','',[
+ IM('3/2','cal_jan',{a:'A calendar showing January 2008',s:'b',c:c('n pos-b a-c',`January 2008. After months away from school, I returned.`)}),
+ IM('2/3','school_door_full',{a:'Debby in uniform, ready to leave',s:'b',c:c('n pos-b a-c',`I went back to school even though I had not fully recovered.`)}),
+ IM('3/2','gate_open',{a:'The school gate in the morning'}),
+ IM('2/3','school_walk',{a:'Debby walking into the school grounds',s:'b',c:c('n pos-b a-c',`I had to continue my education and face the lessons I had left behind.`)}),
+ IM('3/2','door_class',{a:'A classroom door ajar, light inside'}),
+ IM('3/2','class_wide',{a:'Debby sitting in class',s:'b',c:c('n pos-b a-c',`I lived the days of a Grade 12 student again.`)}),
+ IM('3/2','friends_gone',{a:'Debby alone by a window while former friends gather far away',s:'b',c:c('n pos-b a-c',`Some of my old friends slowly drifted away. Yet I was not alone.`)}),
+ IM('3/2','true_friends',{a:'Two friends helping Debby study',s:'b',c:c('n pos-b a-c',`Two friends became very important to me. One of them helped me study.`)}),
+ IM('2/3','studying',{a:'Debby studying at her desk',s:'b',c:c('n pos-b a-c',`The journey was not easy, but I kept moving forward.`)}),
+ IM('3/2','exam_day',{a:'Debby taking her final exam',s:'b',c:c('n pos-b a-c',`Finally, I took the exams and completed them well.`)}),
+ IM('3/2','graduation',{a:'Debby holding her diploma with my mother',s:'b',c:c('n pos-b a-c',`The day finally came: graduation, with my mother beside me.`)}),
+ IM('2/3','triptych',{p:'100% 50%',z:1.38,o:'100% 50%',a:'Debby standing in front of her school',s:'b',c:c('n pos-b a-c',`In the end, I completed my education and graduated.`)})
+]);
+
+ep('#6a5230','#0b0d18','I Am Still Alive','','','',[
+ IM('12/13','adult_window',{a:'Debby as an adult, by the window at sunrise',s:'b',c:c('n pos-b a-c',`Now I look back on my life's journey. There is one date I will never forget: 7 August 2007.`)}),
+ IM('3/2','memory_glow',{a:'A memory of my father and young Debby in golden light',s:'b',c:c('n pos-b a-c',`On that day, I lost my father. A loss that will always be part of my life story.`)}),
+ IM('2/3','candle_table',{a:'A candle, flowers and a framed silhouette',s:'b',c:c('n pos-b a-c',`I cannot relive the past. Nor can I replace my father.`)}),
+ IM('3/2','triptych',{a:'Hospital, recovery, and back to school',s:'b',c:c('n pos-b a-c',`But I was still given the chance to live, to recover, to return to school, and to continue my journey.`)}),
+ IM('12/13','grateful',{a:'Debby with eyes closed, thankful',s:'b',c:c('n pos-b a-c',`I do not live by my own strength. I see my life as a gift of grace from YHWH.`)}),
+ IM('3/2','sunbeam_room',{a:'Sunlight filling the room',s:'b',c:c('n pos-b a-c',`I do not want to keep this testimony only to myself.`)}),
+ IM('12/13','sunrise_back',{a:'Debby standing calmly, facing the morning light',s:'b',c:c('n pos-b a-c',`I want to tell of His works. I want to live remembering the grace I have received.`)}),
+ IM('4/5','verse_ps',{a:'Soft golden landscape',c:c('verse pos-m a-c',`<span>I shall not die, but live, and declare the works of YHWH.</span><small>Psalm 118:17</small>`,`<span>Aku tidak akan mati, tetapi hidup, dan aku akan menceritakan perbuatan-perbuatan YHWH.</span><small>Mazmur 118:17</small>`,1)}),
+ IM('4/5','verse_deut',{a:'Soft golden landscape',c:c('verse pos-m a-c',`<span>Hear, O Israel: YHWH is our God, YHWH is one!</span><small>Deuteronomy 6:4</small>`,`<span>Dengarlah, hai orang Israel: YHWH itu Allah kita, YHWH itu esa!</span><small>Ulangan 6:4</small>`,1)}),
+ IM('12/13','adult_sunrise',{a:'Debby gazing at the morning'}),
+ BT('4/5','linear-gradient(180deg,#fff6dc,#f1d48f)',c('fin pos-m a-c',`<b>7 AUGUST 2007</b><em>I AM STILL ALIVE.</em><span>All glory to YHWH, the One God.</span><i>SOLI DEO GLORIA.</i>`,`<b>7 AGUSTUS 2007</b><em>AKU MASIH HIDUP.</em><span>Segala kemuliaan bagi YHWH, Allah Yang Esa.</span><i>SOLI DEO GLORIA.</i>`,1))
+]);
+
+const L=(en,id)=>en;
+function build(){
+  let h=`<section class="panel cover" style="--ar:3/4;background:linear-gradient(180deg,#0b0d18 0%,#2a2f52 36%,#c98f4c 76%,#f7dba0 100%)">
+  <i class="glow" style="background:${gGold(50,76,.95)}"></i>${FG('debby_face',54,50,5)}
+  <div class="ct"><p class="kick" lang="en">A True Story of Grace</p>
+  <h1><span lang="en">I Am Still Alive</span></h1>
+  <p class="sub" lang="en">7 August 2007 · The testimony of Debby</p></div>
+  <p class="by"><span lang="en">Scroll down to read</span></p></section>
+  <section class="notice"><h3>${L('Before you read','Sebelum membaca')}</h3>
+  <p lang="en">This is a true testimony, told from Debby's own point of view ("Debby" is a pen name). The pictures are gentle and symbolic. The moments of the accident and of the experiences during the coma are shown only as symbols, never in graphic detail.</p>
+  </section>
+  <nav class="eplist" id="episodes" aria-label="Episodes"><h3>${L('Episodes','Episode')}</h3><ol>`;
+  EP.forEach((e,i)=>{h+=`<li><a href="#ep${i+1}"><b>${String(i+1).padStart(2,'0')}</b><span>${L(e.tEn,e.tId)}</span></a></li>`});
+  h+=`</ol></nav>`;
+  EP.forEach((e,i)=>{
+    h+=`<header class="ep" id="ep${i+1}" style="--a:${e.a};--b:${e.b}"><div class="ep-n">${L('Episode '+(i+1),'Episode '+(i+1))}</div><h2>${L(e.tEn,e.tId)}</h2>${e.sEn?`<p>${L(e.sEn,e.sId)}</p>`:''}</header>`;
+    h+=e.panels.join('');
+  });
+  h+=`<section class="closing"><p class="q" lang="en">And it shall come to pass, that whosoever shall call on the name of the Lord shall be saved.<span class="ref">Acts 2:21</span></p><hr>
+  <p class="end" lang="en">All glory to YHWH, the only true God. Experience His miracles, according to His will and in His perfect time.</p>
+  <p class="sig">ElAuraNest</p></section>`;
+  h+=`<section class="soon"><img lang="en" src="img/s/coming_soon_en.jpg" alt="Coming Soon — Next Series" loading="lazy" style="display:block;width:100%;height:auto"></section>`;
+  document.getElementById('top').innerHTML=h;
+}
+build();
+document.title='I Am Still Alive';
+
+/* format toggle + gentle pan */
+const fmtBtn=document.getElementById('fmt');
+function setFmt(f){document.documentElement.setAttribute('data-fmt',f);if(fmtBtn)fmtBtn.setAttribute('aria-pressed',f==='p'?'true':'false');try{localStorage.setItem('ias-fmt',f)}catch(e){}pan()}
+if(fmtBtn)fmtBtn.addEventListener('click',()=>setFmt(document.documentElement.getAttribute('data-fmt')==='p'?'w':'p'));
+const noMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vis=new Set();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));pan()},{rootMargin:'60px'});document.querySelectorAll('.panel.pan').forEach(p=>io.observe(p))}
+let panQ=0;
+function pan(){if(panQ)return;panQ=requestAnimationFrame(()=>{panQ=0;if(noMotion||document.documentElement.getAttribute('data-fmt')!=='p')return;const H=innerHeight;vis.forEach(p=>{const r=p.getBoundingClientRect(),t=Math.max(0,Math.min(1,(H-r.top)/(H+r.height))),b=+p.style.getPropertyValue('--ppx')||50,x=Math.max(0,Math.min(100,b-7+14*t));p.style.setProperty('--ppos',x.toFixed(1)+'% 50%')})})}
+addEventListener('scroll',pan,{passive:true});
+let sf='p';try{sf=localStorage.getItem('ias-fmt')||'p'}catch(e){}
+setFmt(sf==='w'?'w':'p');
+const pr=document.getElementById('prog');
+function onS(){const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;pr.style.width=(m>0?Math.min(100,h.scrollTop/m*100):0)+'%'}
+addEventListener('scroll',onS,{passive:true});onS();
+</script>
+</body>
+</html>
